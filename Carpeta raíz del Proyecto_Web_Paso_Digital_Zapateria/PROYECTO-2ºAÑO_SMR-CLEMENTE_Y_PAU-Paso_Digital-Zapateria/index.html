@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zapateria Xavi López · L'Hospitalet de Llobregat</title>
+  <meta name="description" content="Zapatería local en L'Hospitalet de Llobregat con calzado, complementos y tienda online.">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body id="top">
+
+  <!-- Icono del zapato: se define una vez y se reutiliza con <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icono-zapato" viewBox="0 0 64 40">
+      <path fill="currentColor" d="M3 30c0-8 5-10 11-12l5-11c4-3 9 0 11 5 6 5 17 5 24 12 3 3 4 6 4 9H3z"/>
+      <path fill="currentColor" opacity=".6" d="M3 34h58v3H3z"/>
+      <path fill="none" stroke="#1f3d36" stroke-width="1.5" d="M20 14l6 4M24 10l6 5"/>
+    </symbol>
+  </svg>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header>
+    <div class="wrap nav">
+
+<!-- Logo -->
+<a class="brand" href="index.html">
+    <img src="./img/logo.png" alt="Zapatería Xavi López">
+    <span>
+        <small>Desde el barrio, para tus pasos</small>
+    </span>
+</a>
+
+      <!-- Botón de menú (móvil) -->
+      <button id="burger" aria-label="Abrir menú">☰</button>
+
+      <!-- Navegación principal -->
+      <nav aria-label="Principal">
+        <ul id="menu">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="index.html#nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#productos">Productos</a></li>
+          <li><a href="index.html#resenas">Reseñas</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a class="cta" href="tienda.html" style="width: 10px;">🛒 Tienda online</a></li>
+          <li><a href="cuenta.html">👤 Mi cuenta</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== PORTADA ===================== -->
+    <section class="hero" aria-labelledby="titulo-portada">
+      <div class="wrap">
+        <div>
+          <h1 id="titulo-portada">Zapatos que duran. Un barrio que te conoce.</h1>
+          <p>
+            Zapatería de L'Hospitalet con calzado, complementos y cuidado del cuero.
+            Ahora también puedes comprar sin salir de casa.
+          </p>
+          <a class="btn red" href="tienda.html">Ir a la tienda online</a>
+          <a class="btn line" href="#nosotros">Conócenos</a>
+        </div>
+
+        <div class="sole">
+        <img src="./img/logo.png" alt="Zapatería Xavi López">
+        </div>
+    </section>
+
+    <!-- ===================== SOBRE NOSOTROS ===================== -->
+    <section id="nosotros" aria-labelledby="titulo-nosotros">
+      <div class="wrap two">
+        <div>
+          <h2 id="titulo-nosotros">Sobre nosotros</h2>
+          <p>
+            Somos una zapatería familiar en el corazón de L'Hospitalet. Llevamos años calzando
+            a vecinos y vecinas con producto de calidad, consejo sincero y arreglos al momento.
+          </p>
+          <p style="margin-top:10px">
+            Además de zapatos vendemos bolsos, gorras, calcetines y productos de limpieza,
+            para que lo encuentres todo en un solo sitio.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>Lo que nos distingue</h3>
+          <ul style="padding-left:18px;margin-top:8px">
+            <li>Trato cercano en tienda</li>
+            <li>Cambios fáciles en 30 días</li>
+            <li>Envío gratis desde 60 €</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCTOS ===================== -->
+    <section id="productos" style="padding-top:0" aria-labelledby="titulo-productos">
+      <div class="wrap">
+        <h2 id="titulo-productos">Qué encontrarás</h2>
+
+        <div class="grid">
+          <article class="box">
+            <div class="ico">👞</div>
+            <h3>Calzado</h3>
+            <p>Vestir, botines, deportivas y sandalias para toda la familia.</p>
+          </article>
+
+          <article class="box">
+            <div class="ico">👜</div>
+            <h3>Complementos</h3>
+            <p>Bolsos de piel, gorras, paraguas y calcetines.</p>
+          </article>
+
+          <article class="box">
+            <div class="ico">🧴</div>
+            <h3>Cuidado</h3>
+            <p>Cremas, cordones y plantillas para alargar la vida de tus zapatos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<!-- ===================== RESEÑAS ===================== -->
+    <section id="resenas" aria-labelledby="titulo-resenas">
+      <div class="wrap">
+        <h2 id="titulo-resenas">Nuestras reseñas</h2>
+        <p>Esto es lo que dicen quienes nos visitan: el trato y la calidad del producto, según Google Maps.</p>
+
+        <div class="grid">
+
+          <figure class="box review">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>El trato de Xavi ha sido estupendo y trabaja muy bien el calzado</blockquote>
+            <figcaption>Cliente de Google Maps</figcaption>
+          </figure>
+
+          <figure class="box review">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>Lo que más destaco es la atención al detalle y el buen hacer artesanal</blockquote>
+            <figcaption>Cliente de Google Maps</figcaption>
+          </figure>
+
+          <figure class="box review">
+            <div class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>Tenía mis botas Martens completamente destrozadas y gracias al increíble trabajo de Xavi me las ha devuelto impolutas, como nuevas.</blockquote>
+            <figcaption>Cliente de Google Maps</figcaption>
+          </figure>
+
+        </div>
+
+        <p style="text-align:center;margin-top:28px">
+          <a class="btn line" style="color:var(--ink)" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Zapateria+Xavi+L%C3%B3pez/@39.0167137,-11.7517554,2638657m/data=!3m1!1e3!4m8!3m7!1s0x12a498dff6831797:0x680211a7da34c2f8!8m2!3d41.3610575!4d2.1059504!9m1!1b1!16s%2Fg%2F11cns76z6w?authuser=1&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D">Ver todas las reseñas en Google Maps</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== BANNER TIENDA ONLINE ===================== -->
+    <section class="banner" aria-labelledby="titulo-banner">
+      <div class="wrap">
+        <h2 id="titulo-banner">Compra desde casa</h2>
+        <p style="margin-bottom:18px">Carrito, pago seguro y envío a domicilio.</p>
+        <a class="btn" href="tienda.html">Entrar en la tienda</a>
+      </div>
+    </section>
+
+    <!-- ===================== PASO DIGITAL ===================== -->
+    <section class="pd" aria-labelledby="titulo-pd">
+      <div class="wrap two">
+        <img src="img/paso_digital_logo.jpg.png" alt="Paso Digital: del escaparate de barrio a la pantalla de todos">
+        <div>
+          <h2 id="titulo-pd">Un proyecto de Paso Digital</h2>
+          <p>
+            Paso Digital ayuda al comercio local a dar el salto a internet. Esta web y su tienda
+            online son el ejemplo de cómo llevar un escaparate de barrio a la pantalla de todos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA / CONTACTO ===================== -->
+  <footer id="contacto">
+    <div class="wrap">
+      <div class="grid">
+
+        <!-- Contacto -->
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li>📞 <a href="tel:+34659585995">+34 659 58 59 95</a></li>
+            <li>✉️ <a href="mailto:contacto@zapateriaxavilopez.com">contacto@zapateriaxavilopez.com</a></li>
+          </ul>
+        </div>
+
+        <!-- Localización -->
+        <div>
+          <h3>Visítanos</h3>
+          <address style="font-style:normal">
+            Carrer d'Enric Prat de la Riba, 190<br>
+            08901 L'Hospitalet de Llobregat, Barcelona
+          </address>
+          <p>Lun–Sáb: 10:00–14:00 y 17:00–20:30</p>
+          <a class="btn line" style="padding:6px 16px" target="_blank" rel="noopener"
+            href="https://maps.app.goo.gl/ywbQJBSNsSSP6wpZ7">
+            Ver en Google Maps
+          </a>
+        </div>
+
+        <!-- Redes sociales -->
+        <div>
+          <h3>Síguenos</h3>
+          <ul>
+            <li><a target="_blank" rel="noopener" href="https://www.instagram.com/xavishoemaker/">📸 Instagram</a></li>
+            <li><a target="_blank" rel="noopener" href="https://www.tiktok.com/@zapaterialopez">🎵 TikTok</a></li>
+          </ul>
+        </div>
+
+      </div><!-- fin de .grid -->
+
+      <!-- Copyright: fila propia, debajo de todas las columnas -->
+      <p class="copy">
+        © <span class="year"></span> Zapateria Xavi López · Proyecto de Paso Digital (Proyecto SMR).
+      </p>
+
+    </div><!-- fin de .wrap -->
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

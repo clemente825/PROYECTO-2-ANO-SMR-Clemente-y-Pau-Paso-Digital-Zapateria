@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta · Zapateria Xavi López</title>
+  <meta name="description" content="Inicia sesión o crea tu cuenta en la tienda online de Zapateria Xavi López.">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header>
+    <div class="wrap nav">
+
+      <!-- Logo -->
+      <a class="brand" href="index.html">
+        <img src="img/logo.png" alt="Zapatería Xavi López">
+        <span>
+          <small>Desde el barrio, para tus pasos</small>
+        </span>
+      </a>
+
+      <!-- Botón de menú (móvil) -->
+      <button id="burger" aria-label="Abrir menú">☰</button>
+
+      <!-- Navegación principal -->
+      <nav aria-label="Principal">
+        <ul id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#nosotros">Sobre nosotros</a></li>
+          <li><a href="index.html#productos">Productos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a class="cta" href="tienda.html">🛒 Tienda online</a></li>
+          <li><a href="cuenta.html" aria-current="page">👤 Mi cuenta</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section style="padding-bottom:40px" aria-labelledby="titulo-cuenta">
+      <div class="wrap" style="max-width:560px">
+        <h2 id="titulo-cuenta">Mi cuenta</h2>
+
+        <!-- Vista: ya hay sesión iniciada -->
+        <div id="vistaSesion" class="box" hidden>
+          <p>Has iniciado sesión como <strong id="nombreCliente"></strong>.</p>
+          <p style="margin-top:10px"><a class="btn red" href="tienda.html">Ir a la tienda</a></p>
+          <a id="enlaceAdmin" class="btn" href="admin.html" style="display:none;margin-top:10px">Panel de administración</a>
+          <button class="btn line" id="btnSalir" type="button" style="margin-top:10px;color:var(--ink)">Cerrar sesión</button>
+        </div>
+
+        <div id="seccionPedidos" class="box" style="margin-top:20px" hidden>
+          <h3>Mis pedidos</h3>
+          <div id="listaPedidos" style="margin-top:8px"></div>
+        </div>
+
+        <!-- Vista: acceso (login / registro) -->
+        <div id="vistaAcceso">
+          <div class="filters">
+            <button id="tabLogin" class="on" type="button">Iniciar sesión</button>
+            <button id="tabRegistro" type="button">Crear cuenta</button>
+          </div>
+
+          <!-- Formulario de login -->
+          <form id="formLogin" class="box" novalidate>
+            <label for="lemail">Email</label>
+            <input id="lemail" type="email" autocomplete="email">
+
+            <label for="lpass">Contraseña</label>
+            <input id="lpass" type="password" autocomplete="current-password">
+
+            <p class="err" id="lerr" role="alert"></p>
+            <button class="btn red" type="submit" style="width:100%">Entrar</button>
+          </form>
+
+          <!-- Formulario de registro -->
+          <form id="formRegistro" class="box" hidden novalidate>
+            <label for="rnombre">Nombre y apellidos</label>
+            <input id="rnombre" autocomplete="name">
+
+            <label for="remail">Email</label>
+            <input id="remail" type="email" autocomplete="email">
+
+            <div class="f2">
+              <div>
+                <label for="rpass">Contraseña (mín. 8)</label>
+                <input id="rpass" type="password" autocomplete="new-password">
+              </div>
+              <div>
+                <label for="rpass2">Repite la contraseña</label>
+                <input id="rpass2" type="password" autocomplete="new-password">
+              </div>
+            </div>
+
+            <label for="rtel">Teléfono (opcional)</label>
+            <input id="rtel" type="tel" autocomplete="tel">
+
+            <label for="rdir">Dirección de envío (opcional)</label>
+            <input id="rdir" autocomplete="street-address">
+
+            <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:16px">
+              <input id="racepta" type="checkbox" style="width:auto;margin-top:4px">
+              <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span>
+            </label>
+
+            <p class="err" id="rerr" role="alert"></p>
+            <button class="btn red" type="submit" style="width:100%">Crear cuenta</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA / CONTACTO ===================== -->
+  <footer id="contacto">
+    <div class="wrap">
+      <div class="grid">
+
+        <!-- Contacto -->
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li>📞 <a href="tel:+34659585995">+34 659 58 59 95</a></li>
+            <li>✉️ <a href="mailto:contacto@zapateriaxavilopez.com">contacto@zapateriaxavilopez.com</a></li>
+          </ul>
+        </div>
+
+        <!-- Localización -->
+        <div>
+          <h3>Visítanos</h3>
+          <address style="font-style:normal">
+            Carrer d'Enric Prat de la Riba, 190<br>
+            08901 L'Hospitalet de Llobregat, Barcelona
+          </address>
+          <p>Lun–Sáb: 10:00–14:00 y 17:00–20:30</p>
+          <a class="btn line" style="padding:6px 16px" target="_blank" rel="noopener"
+             href="https://maps.app.goo.gl/ywbQJBSNsSSP6wpZ7">
+            Ver en Google Maps
+          </a>
+        </div>
+
+        <!-- Redes sociales -->
+        <div>
+          <h3>Síguenos</h3>
+          <ul>
+            <li><a target="_blank" rel="noopener" href="https://www.facebook.com/xapateriaxavilopez/">📸 Facebook</a></li>
+            <li><a target="_blank" rel="noopener" href="https://www.tiktok.com/@zapaterialopez">🎵 TikTok</a></li>
+          </ul>
+        </div>
+
+      </div><!-- fin de .grid -->
+
+      <!-- Copyright: fila propia, debajo de todas las columnas -->
+      <p class="copy">
+        © <span class="year"></span> Zapateria Xavi López · Proyecto de Paso Digital (Proyecto SMR).
+      </p>
+
+    </div><!-- fin de .wrap -->
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/cuenta.js"></script>
+</body>
+
+</html>
