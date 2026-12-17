@@ -11,20 +11,53 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
 
-  <!-- Hoja de estilos -->
+  <!-- Si JavaScript está activo, se marca para que los efectos de aparición funcionen -->
+  <script>document.documentElement.classList.add('js')</script>
+
+  <!-- Redes sociales (al compartir el enlace) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Zapateria Xavi López · L'Hospitalet de Llobregat">
+  <meta property="og:description" content="Zapatería local en L'Hospitalet de Llobregat con calzado, complementos y tienda online.">
+
+  <!-- Hojas de estilo -->
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/efectos.css">
+
+  <!-- Datos del negocio para buscadores (Google) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ShoeStore",
+    "name": "Zapatería Xavi López",
+    "description": "Zapatería local en L'Hospitalet de Llobregat con calzado, complementos y tienda online.",
+    "url": "https://pasodigital-zapateria.page.gd/",
+    "telephone": "+34659585995",
+    "email": "contacto@zapateriaxavilopez.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carrer d'Enric Prat de la Riba, 190",
+      "postalCode": "08901",
+      "addressLocality": "L'Hospitalet de Llobregat",
+      "addressRegion": "Barcelona",
+      "addressCountry": "ES"
+    },
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "14:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "20:30"}
+    ],
+    "sameAs": [
+      "https://www.instagram.com/xavishoemaker/",
+      "https://www.tiktok.com/@zapaterialopez"
+    ]
+  }
+  </script>
 </head>
 
 <body id="top">
 
-  <!-- Icono del zapato: se define una vez y se reutiliza con <use> -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="icono-zapato" viewBox="0 0 64 40">
-      <path fill="currentColor" d="M3 30c0-8 5-10 11-12l5-11c4-3 9 0 11 5 6 5 17 5 24 12 3 3 4 6 4 9H3z"/>
-      <path fill="currentColor" opacity=".6" d="M3 34h58v3H3z"/>
-      <path fill="none" stroke="#1f3d36" stroke-width="1.5" d="M20 14l6 4M24 10l6 5"/>
-    </symbol>
-  </svg>
+  <!-- Enlace para saltar la cabecera (accesibilidad: aparece al pulsar Tab) -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <!-- ===================== CABECERA ===================== -->
   <header>
@@ -49,7 +82,7 @@
           <li><a href="index.html#productos">Productos</a></li>
           <li><a href="index.html#resenas">Reseñas</a></li>
           <li><a href="index.html#contacto">Contacto</a></li>
-          <li><a class="cta" href="tienda.html" style="width: 10px;">🛒 Tienda online</a></li>
+          <li><a class="cta" href="tienda.html">🛒 Tienda online</a></li>
           <li><a href="cuenta.html">👤 Mi cuenta</a></li>
         </ul>
       </nav>
@@ -57,7 +90,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
 
     <!-- ===================== PORTADA ===================== -->
     <section class="hero" aria-labelledby="titulo-portada">
@@ -73,9 +106,33 @@
         </div>
 
         <div class="sole">
-        <img src="./img/logo.png" alt="Zapatería Xavi López">
+          <img src="./img/logo.png" alt="Zapatería Xavi López">
         </div>
+      </div>
+
+      <!-- Indicador animado para bajar -->
+      <a class="bajar" href="#nosotros" aria-label="Bajar a la sección Sobre nosotros"></a>
     </section>
+
+    <!-- ===================== CINTA DE VENTAJAS ===================== -->
+    <div class="cinta" role="region" aria-label="Ventajas de comprar en la zapatería">
+      <div class="cinta-pista">
+        <div class="cinta-grupo">
+          <span>🚚 Envío gratis desde 60 €</span>
+          <span>🔄 Cambios fáciles en 30 días</span>
+          <span>🔒 Pago seguro</span>
+          <span>🧰 Arreglos al momento</span>
+          <span>👟 Calzado para toda la familia</span>
+        </div>
+        <div class="cinta-grupo" aria-hidden="true">
+          <span>🚚 Envío gratis desde 60 €</span>
+          <span>🔄 Cambios fáciles en 30 días</span>
+          <span>🔒 Pago seguro</span>
+          <span>🧰 Arreglos al momento</span>
+          <span>👟 Calzado para toda la familia</span>
+        </div>
+      </div>
+    </div>
 
     <!-- ===================== SOBRE NOSOTROS ===================== -->
     <section id="nosotros" aria-labelledby="titulo-nosotros">
@@ -130,6 +187,39 @@
       </div>
     </section>
 
+<!-- ===================== CÓMO COMPRAR ===================== -->
+    <section id="pasos" aria-labelledby="titulo-pasos">
+      <div class="wrap">
+        <h2 id="titulo-pasos">Comprar online es fácil</h2>
+        <p>En cuatro pasos tienes tus zapatos en casa.</p>
+
+        <ol class="pasos">
+          <li class="box paso">
+            <div class="ico">👟</div>
+            <h3>Elige tu producto</h3>
+            <p>Filtra por categoría y escoge tu talla en EU, UK, US o ASIA.</p>
+          </li>
+          <li class="box paso">
+            <div class="ico">🛒</div>
+            <h3>Revisa tu carrito</h3>
+            <p>Comprueba el total. El envío es gratis desde 60 €.</p>
+          </li>
+          <li class="box paso">
+            <div class="ico">👤</div>
+            <h3>Entra en tu cuenta</h3>
+            <p>Inicia sesión o crea tu cuenta para guardar tus pedidos.</p>
+          </li>
+          <li class="box paso">
+            <div class="ico">🔒</div>
+            <h3>Paga con tarjeta</h3>
+            <p>El pago es seguro y puedes seguir tu pedido desde «Mi cuenta».</p>
+          </li>
+        </ol>
+
+        <p class="pasos-cta"><a class="btn red" href="tienda.html">Empezar a comprar</a></p>
+      </div>
+    </section>
+
 <!-- ===================== RESEÑAS ===================== -->
     <section id="resenas" aria-labelledby="titulo-resenas">
       <div class="wrap">
@@ -176,7 +266,7 @@
     <!-- ===================== PASO DIGITAL ===================== -->
     <section class="pd" aria-labelledby="titulo-pd">
       <div class="wrap two">
-        <img src="img/paso_digital_logo.jpg.png" alt="Paso Digital: del escaparate de barrio a la pantalla de todos">
+        <img src="img/paso_digital_logo.jpg.png" alt="Paso Digital: del escaparate de barrio a la pantalla de todos" loading="lazy" decoding="async">
         <div>
           <h2 id="titulo-pd">Un proyecto de Paso Digital</h2>
           <p>
@@ -238,6 +328,7 @@
 
   <!-- Scripts -->
   <script src="js/main.js"></script>
+  <script src="js/efectos.js"></script>
 </body>
 
 </html>
