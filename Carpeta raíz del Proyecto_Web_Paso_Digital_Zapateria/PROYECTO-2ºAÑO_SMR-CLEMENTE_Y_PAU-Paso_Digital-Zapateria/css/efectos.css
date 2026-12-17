@@ -1,0 +1,142 @@
+/* ============================================================
+   Efectos de la página de inicio (index.html)
+   Se carga DESPUÉS de styles.css y solo usa sus variables de color,
+   así que si cambias la paleta, los efectos se adaptan solos.
+   ============================================================ */
+
+/* ---------- Accesibilidad: enlace "Saltar al contenido" ---------- */
+.saltar{position:absolute;left:12px;top:-70px;z-index:60;background:var(--card,#fff);color:var(--ink,#222);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:top .2s}
+.saltar:focus{top:12px}
+main:focus{outline:none}
+
+/* ---------- Barra de progreso de lectura (arriba del todo) ---------- */
+.progreso{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;pointer-events:none}
+.progreso span{display:block;height:100%;background:var(--brass,#c99a2e);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- Botón "volver arriba" ---------- */
+.subir{position:fixed;left:20px;bottom:calc(var(--cookies-h,0px) + 22px);z-index:24;width:46px;height:46px;border:0;border-radius:50%;background:var(--green,#1f2d4a);color:#fff;font:700 1.3rem var(--sans,system-ui,sans-serif);cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,filter .2s}
+.subir.visible{opacity:1;visibility:visible;transform:none}
+.subir:hover{filter:brightness(1.2);transform:translateY(-3px)}
+.subir:focus-visible{outline:3px solid var(--brass,#c99a2e);outline-offset:3px}
+
+/* ---------- Cabecera: se compacta al bajar y los enlaces se subrayan ---------- */
+header{transition:box-shadow .3s ease}
+header .nav{transition:min-height .25s ease}
+header .brand img{transition:width .25s ease,height .25s ease}
+header.compacta{box-shadow:0 6px 22px rgba(0,0,0,.28)}
+header.compacta .nav{min-height:56px}
+header.compacta .brand img{width:54px;height:54px}
+@media(max-width:1180px){header.compacta .brand img{width:46px;height:46px}}
+@media(max-width:600px){header.compacta .brand img{width:40px;height:40px}}
+
+nav a{position:relative}
+nav a:not(.cta)::after{content:'';position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:var(--brass,#c99a2e);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a:not(.cta):hover::after,nav a.activo::after{transform:scaleX(1)}
+nav a.activo{background:rgba(255,255,255,.1)}
+
+/* Latido suave del botón "Tienda online" (solo en pantallas anchas) */
+@keyframes pulso-cta{
+  0%{box-shadow:0 0 0 3px var(--brass,#c99a2e),0 0 0 3px rgba(255,255,255,.45)}
+  70%,100%{box-shadow:0 0 0 3px var(--brass,#c99a2e),0 0 0 14px rgba(255,255,255,0)}
+}
+@media(prefers-reduced-motion:no-preference){nav a.cta{animation:pulso-cta 2.8s ease-out infinite}}
+@media(max-width:1180px){nav a.cta{animation:none}}
+
+/* ---------- Portada ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero .wrap{position:relative;z-index:1}
+/* foco de luz que sigue al ratón */
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(520px circle at var(--mx,72%) var(--my,35%),rgba(255,255,255,.14),transparent 65%)}
+/* mancha de color que deriva despacio */
+.hero::after{content:'';position:absolute;width:420px;height:420px;right:-120px;bottom:-160px;border-radius:50%;background:radial-gradient(circle,var(--brass,#c99a2e),transparent 70%);opacity:.18;z-index:-1;animation:deriva 14s ease-in-out infinite alternate}
+@keyframes deriva{to{transform:translate(-70px,-50px) scale(1.15)}}
+
+/* el título aparece palabra por palabra (las palabras las separa efectos.js) */
+.js .pal{display:inline-block;opacity:0;animation:palabra .7s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 90ms + 150ms) forwards}
+@keyframes palabra{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+
+.js .hero p{animation:subir .8s cubic-bezier(.2,.7,.2,1) .75s backwards}
+.js .hero .btn{animation:subir .8s cubic-bezier(.2,.7,.2,1) .95s backwards}
+.js .hero .btn+.btn{animation-delay:1.1s}
+@keyframes subir{from{opacity:0;transform:translateY(26px)}}
+
+/* el logo entra con zoom y luego flota */
+.js .hero .sole{animation:aparecer-zoom 1s cubic-bezier(.2,.7,.2,1) .4s backwards,flotar 7s ease-in-out 1.4s infinite}
+@keyframes flotar{50%{transform:translateY(-14px)}}
+
+/* indicador "baja" */
+.bajar{position:absolute;left:50%;bottom:16px;width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:14px;transform:translateX(-50%);z-index:2;opacity:.85;transition:opacity .2s}
+.bajar:hover{opacity:1}
+.bajar::after{content:'';position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:rueda 1.8s ease-in-out infinite}
+@keyframes rueda{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+@media(max-width:800px){.bajar{display:none}}
+
+/* ---------- Cinta de ventajas (se desplaza sola) ---------- */
+.cinta{background:var(--brass,#c99a2e);color:var(--green,#1f2d4a);overflow:hidden;white-space:nowrap;font-weight:600}
+.cinta-pista{display:inline-flex;animation:cinta 34s linear infinite;will-change:transform}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+.cinta-grupo{display:inline-flex}
+.cinta-grupo span{padding:13px 30px}
+.cinta-grupo span::after{content:'•';margin-left:60px;opacity:.5}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* ---------- Aparición al hacer scroll ---------- */
+.js [data-anim]{opacity:0}
+.js [data-anim].visto{opacity:1;animation:aparecer-arriba .75s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
+.js [data-anim="izq"].visto{animation-name:aparecer-izq}
+.js [data-anim="der"].visto{animation-name:aparecer-der}
+.js [data-anim="zoom"].visto{animation-name:aparecer-zoom}
+@keyframes aparecer-arriba{from{opacity:0;transform:translateY(34px)}}
+@keyframes aparecer-izq{from{opacity:0;transform:translateX(-44px)}}
+@keyframes aparecer-der{from{opacity:0;transform:translateX(44px)}}
+@keyframes aparecer-zoom{from{opacity:0;transform:scale(.85)}}
+
+/* ---------- Títulos con subrayado que se dibuja ---------- */
+main h2{position:relative;padding-bottom:12px}
+main h2::after{content:'';position:absolute;left:0;bottom:0;width:0;height:3px;border-radius:3px;background:var(--brass,#c99a2e);transition:width .8s ease .3s}
+main h2.visto::after{width:56px}
+html:not(.js) main h2::after{width:56px}
+.banner h2::after{left:50%;transform:translateX(-50%);background:#fff}
+
+/* ---------- Tarjetas ---------- */
+#nosotros .box,#productos .box,#pasos .box,.review{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+#nosotros .box:hover,#productos .box:hover,#pasos .box:hover,.review:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.12);border-color:var(--brass,#c99a2e)}
+.box:hover .ico{animation:salto .5s ease}
+@keyframes salto{40%{transform:translateY(-9px)}}
+
+/* "Lo que nos distingue": viñetas con tic */
+#nosotros .box ul{list-style:none;padding-left:0!important}
+#nosotros .box li{position:relative;padding-left:26px;margin-bottom:4px}
+#nosotros .box li::before{content:'✓';position:absolute;left:0;font-weight:700;color:var(--green,#1f2d4a)}
+
+/* ---------- Cómo comprar (4 pasos) ---------- */
+.pasos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 20px;margin-top:36px;counter-reset:paso}
+.paso{position:relative;counter-increment:paso;padding-top:34px}
+.paso::before{content:counter(paso);position:absolute;top:-16px;left:20px;width:36px;height:36px;border-radius:50%;background:var(--green,#1f2d4a);color:#fff;display:grid;place-items:center;font:700 1.05rem var(--serif,Georgia,serif);box-shadow:0 0 0 4px var(--bg,#fff)}
+.paso h3{margin:6px 0 6px}
+.pasos-cta{text-align:center;margin-top:32px}
+
+/* ---------- Reseñas ---------- */
+.review{position:relative}
+.review::before{content:'”';position:absolute;top:2px;right:16px;font:800 4.2rem var(--serif,Georgia,serif);line-height:1;color:var(--brass,#c99a2e);opacity:.35;pointer-events:none}
+.review.visto .stars{animation:estrellas .9s ease .35s backwards}
+@keyframes estrellas{from{letter-spacing:-8px;opacity:0}}
+
+/* ---------- Botones ---------- */
+main .btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+main .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.22)}
+main .btn::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .6s ease}
+main .btn:hover::after{left:130%}
+
+/* ---------- Imagen de Paso Digital y pie de página ---------- */
+.pd img{transition:transform .5s ease,box-shadow .5s ease}
+.pd img:hover{transform:scale(1.03)}
+footer a{display:inline-block;transition:transform .2s ease}
+footer a:hover{transform:translateX(3px)}
+
+/* ---------- Si el usuario prefiere menos movimiento: nada se mueve ---------- */
+@media(prefers-reduced-motion:reduce){
+  .js [data-anim],.js .pal{opacity:1!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .cinta{overflow-x:auto}
+}
